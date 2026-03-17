@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Direction | Official Site</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        /* Estilo inspirado en la página oficial */
+        body {
+            font-family: 'Helvetica', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000;
+            margin: 0;
+        }
+
+        /* Barra de navegación negra y elegante */
+        .navbar {
+            background-color: #000 !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 15px;
+        }
+
+        .navbar-brand img {
+            filter: invert(1); /* Hace que el logo negro se vea blanco */
+            width: 120px;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Sección de Portada (Hero) */
+        .hero {
+            background: #000;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            border-bottom: 5px solid #333;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        /* Botones de filtro */
+        .menu-colores {
+            padding: 40px 0;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        .btn-filter {
+            background: none;
+            border: 1px solid #000;
+            color: #000;
+            padding: 8px 20px;
+            margin: 5px;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .btn-filter:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Galería de integrantes */
+        .container-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product {
+            position: relative;
+            overflow: hidden;
+            border: none;
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: scale(1.02);
+        }
+
+        .product img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover; /* Para que todas las fotos midan lo mismo */
+            filter: grayscale(100%); /* Efecto blanco y negro oficial */
+            transition: 0.5s;
+        }
+
+        .product:hover img {
+            filter: grayscale(0%);
+        }
+
+        .product h3 {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        function mostrarColor(color) {
+            let productos = document.querySelectorAll(".product");
+            productos.forEach(p => {
+                if (color === 'todos') {
+                    p.style.display = "block";
+                } else {
+                    p.style.display = p.classList.contains(color) ? "block" : "none";
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">ONE DIRECTION</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#">Música</a>
+                <a class="nav-link" href="#">Videos</a>
+                <a class="nav-link" href="#">Tienda</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>1D</h1>
+        <p>THE OFFICIAL WEBSITE</p>
+    </header>
+
+    <div class="menu-colores">
+        <p>FILTRAR POR INTEGRANTE:</p>
+        <button class="btn-filter" onclick="mostrarColor('negro')">Harry</button>
+        <button class="btn-filter" onclick="mostrarColor('blanco')">Niall</button>
+        <button class="btn-filter" onclick="mostrarColor('azul')">Zayn</button>
+        <button class="btn-filter" onclick="mostrarColor('rojo')">Louis</button>
+        <button class="btn-filter" onclick="mostrarColor('amarillo')">Liam</button>
+        <button class="btn-filter" onclick="mostrarColor('todos')">Ver Todos</button>
+    </div>
+
+    <div class="container-members">
+        <div class="product negro">
+            <img src="harry1.jpg" alt="Harry">
+            <h3>Harry Styles</h3>
+        </div>
+        <div class="product blanco">
+            <img src="niall1.avif" alt="Niall">
+            <h3>Niall Horan</h3>
+        </div>
+        <div class="product azul">
+            <img src="zayn1.webp" alt="Zayn">
+            <h3>Zayn Malik</h3>
+        </div>
+        <div class="product rojo">
+            <img src="louis.jpg" alt="Louis">
+            <h3>Louis Tomlinson</h3>
+        </div>
+        <div class="product amarillo">
+            <img src="liam.jpg" alt="Liam">
+            <h3>Liam Payne</h3>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 50px; background: #000; color: #fff;">
+        <p>SOFIA ANTONIETA DELGADILLO</p>
+    </footer>
+
+</body>
+</html>
